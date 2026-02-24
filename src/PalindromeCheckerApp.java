@@ -2,23 +2,28 @@
 
 public class PalindromeCheckerApp {
 
-
     public static void main(String[] args) {
 
-        // Hardcoded String Literal
-        String word = "madam";
+        // Original String
+        String original = "level";
 
-        // Reverse the string
+        // Variable to store reversed string
         String reversed = "";
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversed += word.charAt(i);
+
+        // Reverse string using for loop
+        for (int i = original.length() - 1; i >= 0; i--) {
+            reversed = reversed + original.charAt(i);
         }
 
-        // Conditional Statement to check palindrome
-        if (word.equals(reversed)) {
-            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        // Display original and reversed strings
+        System.out.println("Original String : " + original);
+        System.out.println("Reversed String : " + reversed);
+
+        // Compare using equals() method
+        if (original.equals(reversed)) {
+            System.out.println("Result: It is a Palindrome.");
         } else {
-            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+            System.out.println("Result: It is NOT a Palindrome.");
         }
 
         System.out.println("Program executed successfully.");
