@@ -1,94 +1,37 @@
 
 public class PalindromeCheckerApp {
 
-    // Node class for singly linked list
-    static class Node {
-        char data;
-        Node next;
-
-        Node(char data) {
-            this.data = data;
-            this.next = null;
-        }
-    }
-
-    // Convert string to linked list
-    static Node createLinkedList(String input) {
-        Node head = null;
-        Node tail = null;
-
-        for (int i = 0; i < input.length(); i++) {
-            Node newNode = new Node(input.charAt(i));
-            if (head == null) {
-                head = newNode;
-                tail = newNode;
-            } else {
-                tail.next = newNode;
-                tail = newNode;
-            }
-        }
-        return head;
-    }
-
-    // Reverse linked list in place
-    static Node reverse(Node head) {
-        Node prev = null;
-        Node current = head;
-        Node next = null;
-
-        while (current != null) {
-            next = current.next;
-            current.next = prev;
-            prev = current;
-            current = next;
-        }
-        return prev;
-    }
-
-    // Check palindrome using linked list
-    static boolean isPalindrome(Node head) {
-        if (head == null || head.next == null) return true;
-
-        // Find middle using fast and slow pointers
-        Node slow = head;
-        Node fast = head;
-
-        while (fast.next != null && fast.next.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
+    /**
+     * Recursive method to check palindrome
+     * @param str - input string
+     * @param start - starting index
+     * @param end - ending index
+     * @return true if palindrome, false otherwise
+     */
+    public static boolean isPalindromeRecursive(String str, int start, int end) {
+        // Base condition: If start >= end, all characters matched
+        if (start >= end) {
+            return true;
         }
 
-        // Reverse second half
-        Node secondHalf = reverse(slow.next);
-
-        // Compare first half and reversed second half
-        Node firstHalf = head;
-        Node secondHalfCopy = secondHalf; // To restore later if needed
-
-        boolean result = true;
-        while (secondHalf != null) {
-            if (firstHalf.data != secondHalf.data) {
-                result = false;
-                break;
-            }
-            firstHalf = firstHalf.next;
-            secondHalf = secondHalf.next;
+        // If characters at start and end do not match
+        if (str.charAt(start) != str.charAt(end)) {
+            return false;
         }
 
-        // Optional: Restore original list
-        slow.next = reverse(secondHalfCopy);
-
-        return result;
+        // Recursive call for next inner pair
+        return isPalindromeRecursive(str, start + 1, end - 1);
     }
 
     public static void main(String[] args) {
-        String input = "level";
 
-        Node head = createLinkedList(input);
+        String input = "deified";
 
         System.out.println("Input String: " + input);
 
-        if (isPalindrome(head)) {
+        boolean result = isPalindromeRecursive(input, 0, input.length() - 1);
+
+        if (result) {
             System.out.println("Result: It is a Palindrome.");
         } else {
             System.out.println("Result: It is NOT a Palindrome.");
