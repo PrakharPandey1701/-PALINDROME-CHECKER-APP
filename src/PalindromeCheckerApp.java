@@ -1,38 +1,33 @@
 
 public class PalindromeCheckerApp {
 
-    /**
-     * Recursive method to check palindrome
-     * @param str - input string
-     * @param start - starting index
-     * @param end - ending index
-     * @return true if palindrome, false otherwise
-     */
-    public static boolean isPalindromeRecursive(String str, int start, int end) {
-        // Base condition: If start >= end, all characters matched
-        if (start >= end) {
-            return true;
+
+    public static boolean isPalindrome(String str) {
+        // Normalize string: remove non-alphanumeric characters and convert to lowercase
+        String normalized = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+
+        int start = 0;
+        int end = normalized.length() - 1;
+
+        while (start < end) {
+            if (normalized.charAt(start) != normalized.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
         }
 
-        // If characters at start and end do not match
-        if (str.charAt(start) != str.charAt(end)) {
-            return false;
-        }
-
-        // Recursive call for next inner pair
-        return isPalindromeRecursive(str, start + 1, end - 1);
+        return true;
     }
 
     public static void main(String[] args) {
 
-        String input = "deified";
+        String input = "A man a plan a canal Panama";
 
         System.out.println("Input String: " + input);
 
-        boolean result = isPalindromeRecursive(input, 0, input.length() - 1);
-
-        if (result) {
-            System.out.println("Result: It is a Palindrome.");
+        if (isPalindrome(input)) {
+            System.out.println("Result: It is a Palindrome (case-insensitive, spaces ignored).");
         } else {
             System.out.println("Result: It is NOT a Palindrome.");
         }
