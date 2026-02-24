@@ -2,20 +2,25 @@
 
 public class PalindromeCheckerApp {
 
-    // Application constants
-    static final String APP_NAME = "Palindrome Checker App";
-    static final String APP_VERSION = "Version 1.0";
 
     public static void main(String[] args) {
 
-        // Display Application Details
-        System.out.println("==================================");
-        System.out.println("Welcome to " + APP_NAME);
-        System.out.println(APP_VERSION);
-        System.out.println("==================================");
+        // Hardcoded String Literal
+        String word = "madam";
 
-        // Application Flow Control
-        System.out.println("Application started successfully.");
-        System.out.println("Ready to proceed to next use case...");
+        // Reverse the string
+        String reversed = "";
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed += word.charAt(i);
+        }
+
+        // Conditional Statement to check palindrome
+        if (word.equals(reversed)) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+        }
+
+        System.out.println("Program executed successfully.");
     }
 }
